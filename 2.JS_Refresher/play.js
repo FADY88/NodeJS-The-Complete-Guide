@@ -1,0 +1,58 @@
+const fun = () => {
+  console.log("This is a fun function!");
+};
+
+// functions that don't return value return undefined
+console.log(fun());
+
+const person = {
+  name: "Max",
+  age: 20,
+};
+
+const hobbies = ["Sports", "Cooking"];
+
+for (const hobby of hobbies) {
+  // hobby = "Reading"; // This would cause an error
+  console.log(hobby);
+}
+
+const copyOfHobbies = [...hobbies, "Programming"];
+
+const fetchData = callback => {
+  setTimeout(() => {
+    callback("Done");
+  }, 1500);
+};
+
+setTimeout(() => {
+  console.log("Timer is done!");
+  fetchData(text => {
+    console.log(text);
+  });
+}, 2000);
+
+console.log("Hello");
+
+const fetchData2 = () => {
+  const promise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve("Done");
+    }, 1500);
+  });
+  return promise;
+};
+
+setTimeout(() => {
+  console.log("Timer is done!");
+  fetchData()
+    .then(text => {
+      console.log(text);
+      return fetchData2();
+    })
+    .then(text2 => {
+      console.log(text2);
+    });
+}, 2000);
+
+console.log("Hello");

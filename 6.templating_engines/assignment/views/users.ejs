@@ -1,0 +1,17 @@
+<%- include('partials/head.ejs') %>
+  </head>
+  <body>
+    <%- include('partials/navigator.ejs') %>
+    <main class="main-content">
+      <% if (users.length > 0) { %>
+      <h1 class="main-h1">User List</h1>
+      <ul class="main-ul">
+        <% for (let user of users) { %>
+        <li><%= user %></li>
+        <% } %>
+      </ul>
+      <% } else { %>
+      <h1 class="main-h1">No Users Found</h1>
+      <% } %>
+    </main>
+<%- include('partials/footer.ejs') %>

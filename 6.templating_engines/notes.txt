@@ -1,0 +1,21 @@
+/*I've sent HTML files before using this code
+res.sendFile("../views/shop.html", { root: __dirname });
+But this won't work because Express’s sendFile() does not allow directory traversal "../" for security reasons.
+Express forbids that by default when root is set.
+I can go around this using string manipulation*/
+let path = __dirname.split("routes")[0] + "views/shop.html";
+
+bad approach
+1.hard-coded
+   You’re assuming that your directory name is literally `"routes"`.
+     If you ever rename the folder, move this file, or run the app on Linux with case sensitivity, this breaks.
+   Example: if your path is `D:\NodeJS\project\routes_v2\shop.js`,
+     `split("routes")` won’t behave as you expect.
+2.Platform-dependent
+   Windows uses `\` and Linux/macOS use `/`.
+     Your string concatenation could break depending on the OS or environment.
+3.Potential security and readability issues
+
+good approach
+const path = require("path");
+const filePath = path.join(__dirname, "..", "views", "shop.html");

@@ -1,0 +1,26 @@
+body {
+  background-color: #292727;
+}
+
+h1 {
+  color: #f0f0f0;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.nav {
+  background-color: #8f4c4c;
+  padding: 10px 0;
+}
+
+.nav-list {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li {
+  margin: 0 15px;
+}

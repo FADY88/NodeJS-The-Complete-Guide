@@ -1,0 +1,20 @@
+link: https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_auto-attach
+
+Auto Attach
+If the Auto Attach feature is enabled, the Node debugger automatically attaches to certain Node.js processes that have been launched from VS Code's Integrated Terminal. To enable the feature, either use the Toggle Auto Attach command from the Command Palette (Ctrl+Shift+P) or, if it's already activated, use the Auto Attach Status bar item.
+
+There are three modes for auto attach, which you can select in the resulting Quick Pick and via the debug.javascript.autoAttachFilter setting:
+
+smart - If you execute a script outside of your node_modules folder or use a common 'runner' script like mocha or ts-node, the process will be debugged. You can configure the 'runner' script allow list using the Auto Attach Smart Pattern setting (debug.javascript.autoAttachSmartPattern).
+always - All Node.js processes launched in the Integrated Terminal will be debugged.
+onlyWithFlag - Only processes launched with the --inspect or --inspect-brk flag will be debugged.
+After enabling Auto Attach, you'll need to restart your terminal by clicking the ⚠ icon in the top right of the terminal, or just creating a new one. Then, the debugger should attach to your program within a second:
+
+Auto Attach
+
+When auto attach is on, the Auto Attach item will appear in the status bar across the bottom of the VS Code window. Clicking it allows you to change the auto attach mode, or temporarily turn it off. Temporarily turning off auto attach is useful if you're running some one-off programs where you don't need debugging, but you don't want to disable the feature entirely.
+
+Additional Configuration
+
+
+terminal command to attach vscode debugger: node --inspect app.js

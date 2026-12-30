@@ -1,0 +1,22 @@
+<header class="main-header">
+  <nav class="main-header__nav">
+    <ul class="main-header__item-list">
+      <li class="main-header__item">
+        <a href="/">Create User</a>
+      </li>
+      <li class="main-header__item">
+        <a href="/users">Users</a>
+      </li>
+    </ul>
+  </nav>
+  <script>
+    const currentPath = document.location.pathname;
+    const navLinks = document.querySelectorAll(".main-header__item a");
+
+    navLinks.forEach(link => {
+      if (link.getAttribute("href") === currentPath) {
+        link.classList.add("active");
+      }
+    });
+  </script>
+</header>
